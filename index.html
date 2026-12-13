@@ -211,15 +211,27 @@ next.onclick=()=>{
  },2900);
 };
 const SAMPLES={
-'4 a 6 meses':[['🧦','Meia colorida no pezinho','5 min • consciência do corpo'],['🪞','Espelho, quem é esse?','5 min • linguagem e vínculo']],
-'6 a 12 meses':[['🥣','Pote dentro do pote','10 min • coordenação'],['📦','Caixa do tesouro','10 min • exploração']],
-'1 a 2 anos':[['⚽','Bola vai e volta','10 min • turnos e linguagem'],['🛋️','Túnel de almofadas','15 min • motricidade']],
-'2 anos':[['🏙️','Cidade de caixas','20 min • imaginação'],['🪢','Rio pra pular','15 min • motricidade']],
-'3 anos':[['🔦','Sombras com lanterna','15 min • imaginação'],['🎨','Desenho com o corpo','15 min • coordenação']],
-'4 anos':[['🧩','Caça ao tesouro em casa','20 min • atenção'],['🎭','Teatrinho de pelúcias','20 min • linguagem']]};
+'4 a 6 meses':[
+['🪞','Espelho, quem é esse?','5 min','Linguagem e vínculo','Um espelho seguro',['Segure seu bebê no colo em frente ao espelho.','Aponte e fale o nome dele com um sorriso.','Espere ele responder com sons e movimentos.'],'Espelho firme, sem risco de cair.'],
+['🧦','Meia colorida no pezinho','5 min','Consciência do corpo','Uma meia colorida',['Coloque a meia num pezinho só.','Deixe ele olhar, mexer as pernas e tentar alcançar.','Troque de pé e comemore cada tentativa.'],'Meia limpa e folgada.']],
+'6 a 12 meses':[
+['📦','Caixa do tesouro','10 min','Exploração e linguagem','Uma caixa, um tecido, uma colher de pau',['Coloque os itens numa caixa baixa.','Deixe ele tirar um por um.','Nomeie cada item: olha, a colher!'],'Itens grandes e limpos, nada que caiba na boca.'],
+['🥣','Pote dentro do pote','10 min','Coordenação','3 potes plásticos',['Mostre colocando o menor dentro do maior.','Deixe ele tentar, errar e tentar de novo.','Comemore quando encaixar.'],'Potes limpos, sem tampas pequenas.']],
+'1 a 2 anos':[
+['⚽','Bola vai e volta','10 min','Turnos e linguagem','Uma bola leve',['Sentem um de frente pro outro no chão.','Role a bola dizendo vai! e espere devolver.','Agradeça cada devolução pelo nome.'],'Bola leve e grande, espaço livre.'],
+['🛋️','Túnel de almofadas','15 min','Motricidade e coragem','Almofadas e um lençol',['Monte um caminho com almofadas e lençol sobre duas cadeiras.','Passe você primeiro, chamando ele.','Comemore quando ele atravessar.'],'Estrutura firme, chão livre.']],
+'2 anos':[
+['🏙️','Cidade de caixas','20 min','Imaginação','Caixas, papel e caneta',['Junte caixas de tamanhos diferentes.','Desenhem portas e janelas.','Inventem quem mora em cada casa.'],'Tesoura só com o adulto.'],
+['🪢','Rio pra pular','15 min','Motricidade','Uma corda',['Estique a corda no chão como um rio.','Ele pula de um lado pro outro.','Aumente a largura aos poucos.'],'Corda sempre no chão.']],
+'3 anos':[
+['🔦','Sombras com lanterna','15 min','Imaginação e linguagem','Lanterna e lençol',['Apague a luz e aponte a lanterna pra parede.','Faça sombras com as mãos: cachorro, coelho.','Ele inventa a próxima e você adivinha.'],'Nunca aponte a luz nos olhos.'],
+['🎨','Desenho com o corpo','15 min','Coordenação','Papel grande e caneta',['Deite ele sobre o papel e contorne o corpo.','Ele desenha o rosto e a roupa.','Pendurem juntos na parede.'],'Caneta atóxica.']],
+'4 anos':[
+['🧩','Caça ao tesouro em casa','20 min','Atenção e linguagem','Um objeto escondido',['Esconda um brinquedo num cômodo.','Dê pistas: quente, frio, mais perto.','Ele procura até achar e comemora.'],'Esconda em lugar seguro e alcançável.'],
+['🎭','Teatrinho de pelúcias','20 min','Linguagem e imaginação','Pelúcias ou bonecos',['Cada um escolhe um personagem.','Inventem uma historinha juntos.','Ele decide o final.'],'Sem peças pequenas soltas.']]};
 function renderSamples(){
  const list=SAMPLES[ans[0]]||[];
- document.getElementById('samples').innerHTML='<p style="text-align:center;font-weight:900;color:#ad1457;margin:18px 0 4px">👀 Olha 2 atividades da idade dele:</p>'+list.map(x=>'<div class="sample"><div class="art">'+x[0]+'</div><h3>'+x[1]+'</h3><div class="small">⏱ '+x[2]+'</div></div>').join('');
+ document.getElementById('samples').innerHTML='<p style="text-align:center;font-weight:900;color:#ad1457;margin:18px 0 4px">🎁 2 atividades completas da idade dele, pra você já fazer hoje:</p>'+list.map(x=>'<div class="sample"><div class="art">'+x[0]+'</div><h3>'+x[1]+'</h3><div class="small">⏱ '+x[2]+' • 🎯 '+x[3]+'</div><p><strong>Você precisa:</strong> '+x[4]+'</p><ol>'+x[5].map(p=>'<li>'+p+'</li>').join('')+'</ol><div class="small">🛡️ '+x[6]+'</div></div>').join('');
 }
 function renderStats(){
  const a=ans[0]||'';let cards;
