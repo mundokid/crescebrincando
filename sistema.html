@@ -16,6 +16,7 @@ radial-gradient(circle at 4% 90%,rgba(149,225,168,.32) 0 52px,transparent 53px)}
 .logo span{color:#0288d1}
 .sub{text-align:center;color:#6d4c41;font-size:16.5px;margin:8px 4px 4px}
 .card{background:rgba(255,255,255,.96);border:3px solid #ffe0b2;border-radius:26px;padding:18px;margin:16px 0;box-shadow:0 10px 26px rgba(230,81,0,.08)}
+.act .art{font-size:54px;text-align:center;background:linear-gradient(135deg,#fff3e0,#fce4ec,#e3f2fd);border-radius:18px;padding:16px 8px;margin-bottom:12px;letter-spacing:8px}
 .card h2{font-family:'Fredoka',sans-serif;font-size:20px;font-weight:600;margin:0 0 12px;color:#4e342e}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chip{border:3px solid #f1e4da;background:#fffdf9;border-radius:999px;padding:10px 14px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:#5d4037;cursor:pointer;transition:.15s}
@@ -112,6 +113,7 @@ document.getElementById('allItems').onclick=()=>{sel=new Set(ITEMS.map(x=>x[0]))
 document.getElementById('clearItems').onclick=()=>{sel.clear();updCount();};
 function card(a,missing){
  return '<div class="card act'+(missing.length?' partial':'')+'">'
+ +'<div class="art">'+a[2].map(m=>(LABEL[m]||'🧸').split(' ')[0]).join(' ')+'</div>'
  +(missing.length?'<span class="tag miss">Falta só: '+missing.map(m=>LABEL[m]).join(', ')+'</span>':'<span class="tag now">✅ Dá pra fazer agora</span>')
  +'<h3>'+a[1]+'</h3><div class="meta">⏱ '+a[3]+' • Desenvolve: '+a[4]+'</div>'
  +'<p class="need">Você precisa: '+a[2].map(m=>LABEL[m]).join(' + ')+'</p>'

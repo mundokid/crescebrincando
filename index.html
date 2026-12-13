@@ -76,6 +76,9 @@ ul{padding-left:20px}li{margin:6px 0}
 .alerta{background:linear-gradient(90deg,#b71c1c,#d32f2f,#b71c1c);color:#fff;border:3px solid #7f0000;border-radius:14px;padding:18px 16px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:.6px;line-height:1.35;margin:18px 0;box-shadow:0 0 0 0 rgba(229,57,53,.55);animation:pulso 1.5s ease-in-out infinite}
 .alerta small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:6px;opacity:.95}
 @keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.55);transform:scale(1)}50%{box-shadow:0 0 26px 6px rgba(229,57,53,.45);transform:scale(1.02)}}
+.sample{background:#fff8e1;border:3px solid #ffe0b2;border-radius:20px;padding:14px;margin:12px 0}
+.sample .art{font-size:52px;text-align:center;background:linear-gradient(135deg,#fff3e0,#fce4ec);border-radius:16px;padding:14px;margin-bottom:10px}
+.sample h3{margin:0 0 4px;font-family:'Fredoka',sans-serif;color:#4e342e}
 footer{font-size:12px;color:#a1887f;margin-top:34px;text-align:center}
 </style></head><body><div class="wrap">
 <div id="hero"><div class="logo">Cresce <span>Brincando</span> 🧸</div>
@@ -107,20 +110,17 @@ footer{font-size:12px;color:#a1887f;margin-top:34px;text-align:center}
 <div class="card">
 <h2 style="margin-top:0">Pronto, mãe! 🎉</h2>
 <div class="profile" id="profile"></div>
-<p style="text-align:center;font-size:17px"><strong>Sistema + e-book da idade do seu filho</strong>, juntos, pelo mesmo preço. 💛</p>
-<ul>
-<li>📱 Sistema no celular: marca o que tem em casa, ele mostra o que fazer agora</li>
-<li>📖 E-book só da faixa de idade dele, pra guardar</li>
-<li>🏠 Só itens de casa • passo a passo simples • segurança em cada atividade</li>
-</ul>
+
+
 <div class="offerbox"><span class="tag">💛 SISTEMA + E-BOOK JUNTOS</span>
 <p class="price"><small>R$</small> 27</p>
 <p class="small" id="ageNote" style="font-size:14.5px;font-weight:800;color:#6d4c41;margin:4px 0 0">Sistema + e-book da idade dele. Pagamento único, sem mensalidade.</p></div>
 
+<div id="samples"></div>
 <label class="bump" id="bumpPlano"><input type="checkbox" class="bumpck" value="14.90"><span><strong>🗓️ Plano de 30 dias pronto</strong> — uma atividade por dia, na ordem certa pra idade do seu filho, sem você precisar pensar. <span class="plus">+R$ 14,90</span></span></label>
 <label class="bump"><input type="checkbox" class="bumpck" value="12.90"><span><strong>🖨️ Kit imprimir</strong> — fichas e desenhos pra imprimir em casa. <span class="plus">+R$ 12,90</span></span></label>
 
-<a class="btn ghost" href="sistema.html">Ver o sistema funcionando (teste) →</a>
+
 </div>
 </div>
 
@@ -204,12 +204,23 @@ next.onclick=()=>{
    clearInterval(timer);
    loading.classList.add('hidden');
    const itens=ans[3].length>4?ans[3].slice(0,4).join(', ').toLowerCase()+' e mais '+(ans[3].length-4)+' itens':ans[3].join(', ').toLowerCase();
-   document.getElementById('profile').textContent='🎯 Sua recomendação: atividades pra '+ans[0]+', em sessões de '+ans[2].toLowerCase()+', usando '+itens+' — sem tela, sem compra nova, sem complicação.';
+   document.getElementById('profile').textContent='🎯 Pra '+ans[0]+' • '+ans[2]+' por dia • com o que você tem em casa';renderSamples();
    renderStats();
    document.getElementById('ageNote').textContent='Sistema + e-book de '+ans[0]+'. Pagamento único.';const r=document.getElementById('result');r.classList.remove('hidden');
    r.scrollIntoView({behavior:'smooth'});
  },2900);
 };
+const SAMPLES={
+'4 a 6 meses':[['🧦','Meia colorida no pezinho','5 min • consciência do corpo'],['🪞','Espelho, quem é esse?','5 min • linguagem e vínculo']],
+'6 a 12 meses':[['🥣','Pote dentro do pote','10 min • coordenação'],['📦','Caixa do tesouro','10 min • exploração']],
+'1 a 2 anos':[['⚽','Bola vai e volta','10 min • turnos e linguagem'],['🛋️','Túnel de almofadas','15 min • motricidade']],
+'2 anos':[['🏙️','Cidade de caixas','20 min • imaginação'],['🪢','Rio pra pular','15 min • motricidade']],
+'3 anos':[['🔦','Sombras com lanterna','15 min • imaginação'],['🎨','Desenho com o corpo','15 min • coordenação']],
+'4 anos':[['🧩','Caça ao tesouro em casa','20 min • atenção'],['🎭','Teatrinho de pelúcias','20 min • linguagem']]};
+function renderSamples(){
+ const list=SAMPLES[ans[0]]||[];
+ document.getElementById('samples').innerHTML='<p style="text-align:center;font-weight:900;color:#ad1457;margin:18px 0 4px">👀 Olha 2 atividades da idade dele:</p>'+list.map(x=>'<div class="sample"><div class="art">'+x[0]+'</div><h3>'+x[1]+'</h3><div class="small">⏱ '+x[2]+'</div></div>').join('');
+}
 function renderStats(){
  const a=ans[0]||'';let cards;
  if(a.includes('meses'))cards=[
