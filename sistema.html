@@ -64,6 +64,7 @@ const ITEMS=[
 ["balao","🎈 Balões"],["pelucia","🧸 Pelúcias / bonecos"],["tecido","👕 Roupas / tecidos"]
 ];
 const LABEL=Object.fromEntries(ITEMS.map(([k,v])=>[k,v.replace(/^\S+\s/,'')]));
+const EMOJI=Object.fromEntries(ITEMS.map(([k,v])=>[k,v.split(' ')[0]]));
 /* [idade, título, itens, tempo, desenvolve, passos, segurança] */
 const A=[
 ["4-6m","Espelho de colher",["colher"],"5 min","Atenção visual e reconhecimento do rosto",["Segure uma colher de inox limpa na frente do bebê, parte côncava virada pra ele.","Mova devagar de um lado pro outro e veja ele acompanhar com os olhos.","Sorria, fale o nome dele e espere a reação antes de continuar."],"Colher limpa, sem bordas cortantes. Bebê sempre apoiado e supervisionado."],
@@ -113,7 +114,7 @@ document.getElementById('allItems').onclick=()=>{sel=new Set(ITEMS.map(x=>x[0]))
 document.getElementById('clearItems').onclick=()=>{sel.clear();updCount();};
 function card(a,missing){
  return '<div class="card act'+(missing.length?' partial':'')+'">'
- +'<div class="art">'+a[2].map(m=>(LABEL[m]||'🧸').split(' ')[0]).join(' ')+'</div>'
+ +'<div class="art">'+a[2].map(m=>EMOJI[m]||'🧸').join(' ')+'</div>'
  +(missing.length?'<span class="tag miss">Falta só: '+missing.map(m=>LABEL[m]).join(', ')+'</span>':'<span class="tag now">✅ Dá pra fazer agora</span>')
  +'<h3>'+a[1]+'</h3><div class="meta">⏱ '+a[3]+' • Desenvolve: '+a[4]+'</div>'
  +'<p class="need">Você precisa: '+a[2].map(m=>LABEL[m]).join(' + ')+'</p>'
