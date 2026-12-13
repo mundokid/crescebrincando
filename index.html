@@ -70,13 +70,17 @@ ul{padding-left:20px}li{margin:6px 0}
 .kidage p{margin:0 0 8px;font-weight:900;color:#ad1457;font-size:14.5px}
 .kidage .chip{padding:8px 12px;font-size:14px}
 .total{font-family:'Fredoka',sans-serif;font-size:23px;font-weight:600;text-align:center;margin:16px 0 0}
+.alerta{background:linear-gradient(90deg,#c62828,#e53935,#c62828);color:#fff;border-radius:20px;padding:18px 16px;text-align:center;font-family:'Fredoka',sans-serif;font-size:21px;font-weight:700;line-height:1.3;margin:18px 0;box-shadow:0 0 0 0 rgba(229,57,53,.55);animation:pulso 1.5s ease-in-out infinite}
+.alerta small{display:block;font-family:'Nunito',sans-serif;font-size:14.5px;font-weight:800;margin-top:6px;opacity:.95}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.55);transform:scale(1)}50%{box-shadow:0 0 26px 6px rgba(229,57,53,.45);transform:scale(1.02)}}
 footer{font-size:12px;color:#a1887f;margin-top:34px;text-align:center}
 </style></head><body><div class="wrap">
-<div class="logo">Cresce <span>Brincando</span> 🧸</div>
+<div id="hero"><div class="logo">Cresce <span>Brincando</span> 🧸</div>
 <span class="badge">💛 Para mães de crianças de 4 meses a 4 anos</span>
 <h1>Seu filho não precisa de brinquedo caro pra <em>se desenvolver</em>.</h1>
 <p class="sub">Ele precisa de você, de alguns minutos por dia e do que você já tem em casa. Responde 4 perguntinhas e a gente monta o caminho pra sua realidade.</p>
 
+</div>
 <div class="card" id="quiz">
 <div class="progress"><div class="bar" id="bar"></div></div>
 <div id="step"></div>
@@ -92,28 +96,26 @@ footer{font-size:12px;color:#a1887f;margin-top:34px;text-align:center}
 </div>
 
 <div id="result" class="hidden">
-<h2>Por que agir agora, mãe 💛</h2>
-<p class="lead">Antes da nossa sugestão pra você, olha o que a ciência e os dados mostram:</p>
+<div class="alerta">⚠️ Mãe, de acordo com o perfil que você informou, seu filho precisa da sua atenção imediata.<small>Não é culpa sua. É o momento dele — e ele não espera.</small></div>
 <div class="grid">
 <div class="statcard"><div class="stat">78%</div><p>das crianças de 0 a 3 anos são expostas a telas todos os dias no Brasil.</p><div class="src">Fundação Maria Cecilia Souto Vidigal + Datafolha, 2025</div></div>
 <div class="statcard"><div class="stat">Zero tela</div><p>é a recomendação até os 2 anos de idade.</p><div class="src">Sociedade Brasileira de Pediatria (SBP)</div></div>
 <div class="statcard"><div class="stat">180 min</div><p>de brincadeira ativa por dia para crianças de 1 a 4 anos.</p><div class="src">Organização Mundial da Saúde (OMS)</div></div>
 <div class="statcard"><div class="stat">Vai e volta</div><p>É na troca com você — olhar, responder, brincar junto — que o cérebro do seu filho mais se desenvolve.</p><div class="src">Harvard Center on the Developing Child (“serve and return”)</div></div>
 </div>
-<p class="lead" style="margin-top:16px">Você não precisa de horas livres nem de material caro. Precisa da <strong>atividade certa, na idade certa</strong>, com o que já está na sua gaveta.</p>
+
 
 <div class="card">
 <h2 style="margin-top:0">Pronto, mãe! 🎉</h2>
 <div class="profile" id="profile"></div>
-<p>Você recebe os <strong>dois juntos, pelo mesmo preço</strong>: o <strong>sistema</strong> (entra no celular, escolhe a idade e marca o que tem em casa — pode combinar vários itens — e ele mostra as atividades que dá pra fazer agora) e o <strong>e-book</strong> com o mesmo conteúdo pra guardar. Você usa o que preferir.</p>
+<p style="text-align:center;font-size:17px"><strong>Sistema + e-book da idade do seu filho</strong>, juntos, pelo mesmo preço. 💛</p>
 <ul>
-<li>🧒 Atividades por idade: 4–6 meses, 6–12 meses, 1–2 anos e 2–4 anos</li>
-<li>🏠 Só itens comuns de casa — dezenas de opções pra você marcar</li>
-<li>📋 Passo a passo simples, tempo estimado e o que desenvolve</li>
-<li>🛡️ Cuidados de segurança em cada atividade</li>
+<li>📱 Sistema no celular: marca o que tem em casa, ele mostra o que fazer agora</li>
+<li>📖 E-book só da faixa de idade dele, pra guardar</li>
+<li>🏠 Só itens de casa • passo a passo simples • segurança em cada atividade</li>
 </ul>
 <p class="price">R$ 27</p>
-<p class="small">Sistema + e-book juntos. Pagamento único.</p>
+<p class="small" id="ageNote">Sistema + e-book da idade dele. Pagamento único.</p>
 
 <label class="bump" id="bumpPlano"><input type="checkbox" class="bumpck" value="14.90"><span><strong>🗓️ Plano de 30 dias pronto</strong> — uma atividade por dia, na ordem certa pra idade do seu filho, sem você precisar pensar. <span class="plus">+R$ 14,90</span></span></label>
 
@@ -190,7 +192,7 @@ function render(){
 next.onclick=()=>{
  if(i<Q.length-1){i++;render();window.scrollTo({top:0,behavior:'smooth'});return;}
  bar.style.width='100%';
- document.getElementById('quiz').classList.add('hidden');
+ document.getElementById('quiz').classList.add('hidden');document.getElementById('hero').classList.add('hidden');window.scrollTo({top:0});
  const loading=document.getElementById('loading');loading.classList.remove('hidden');
  loading.scrollIntoView({behavior:'smooth'});
  const steps=[
@@ -207,7 +209,7 @@ next.onclick=()=>{
    loading.classList.add('hidden');
    const itens=ans[3].length>4?ans[3].slice(0,4).join(', ').toLowerCase()+' e mais '+(ans[3].length-4)+' itens':ans[3].join(', ').toLowerCase();
    document.getElementById('profile').textContent='🎯 Sua recomendação: atividades pra '+ans[0]+', em sessões de '+ans[2].toLowerCase()+', usando '+itens+' — sem tela, sem compra nova, sem complicação.';
-   const r=document.getElementById('result');r.classList.remove('hidden');
+   document.getElementById('ageNote').textContent='Sistema + e-book de '+ans[0]+'. Pagamento único.';const r=document.getElementById('result');r.classList.remove('hidden');
    r.scrollIntoView({behavior:'smooth'});
  },2900);
 };
@@ -227,8 +229,11 @@ function upd(){
  kidage.classList.toggle('hidden',!ckOutro.checked);
 }
 document.querySelectorAll('.bumpck').forEach(c=>c.onchange=upd);upd();
+const CHECKOUTS={'4 a 6 meses':'','6 a 12 meses':'','1 a 2 anos':'','2 a 4 anos':''}; /* um checkout Kiwify por faixa de idade */
 document.getElementById('buy').onclick=()=>{
  const note=document.getElementById('buyNote');
+ const link=CHECKOUTS[ans[0]];
+ if(link){window.location.href=link;return;}
  if(ckOutro.checked&&!kidAge){note.textContent='💛 Só falta a idade da sua segunda criança ali em cima, pra gente montar as atividades certinhas pra ela.';kidage.scrollIntoView({behavior:'smooth'});return;}
  note.textContent='Estamos finalizando o pagamento. Em breve você compra por aqui. 💛';
 };
