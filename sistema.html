@@ -38,7 +38,7 @@ ol{padding-left:22px}li{margin:5px 0}
 .secttl{font-family:'Fredoka',sans-serif;font-size:22px;font-weight:600;text-align:center;margin:26px 0 4px;color:#4e342e}
 </style></head><body><div class="wrap">
 <div class="logo">Cresce <span>Brincando</span> 🧸</div>
-<p class="sub">Escolhe a idade do seu filho ou da sua filha e marca <strong>tudo o que você tem em casa hoje</strong> — pode combinar vários itens. O sistema mostra o que dá pra fazer agora. 💛</p>
+<p class="sub">Marca <strong>tudo o que você tem em casa hoje</strong> — pode combinar vários itens. O sistema mostra o que dá pra fazer agora. 💛</p>
 
 <div class="card"><h2>1. Quantos meses/anos? 👶</h2><div class="chips" id="ages"></div></div>
 <div class="card"><h2>2. O que tem em casa hoje? 🏠</h2><div class="chips" id="items"></div>
@@ -51,7 +51,7 @@ ol{padding-left:22px}li{margin:5px 0}
 <p class="small" style="margin-top:26px;text-align:center">Conteúdo educativo. Nunca deixe a criança sozinha durante as atividades. Não substitui acompanhamento pediátrico ou terapêutico.</p>
 </div>
 <script>
-const AGES=[["4-6m","👶 4 a 6 meses"],["6-12m","🍼 6 a 12 meses"],["1-2a","🚼 1 a 2 anos"],["2-4a","🧒 2 a 4 anos"]];
+const AGES=[["4-6m","👶 4 a 6 meses"],["6-12m","🍼 6 a 12 meses"],["1-2a","🚼 1 a 2 anos"],["2a","🧒 2 anos"],["3a","🎨 3 anos"],["4a","🚀 4 anos"]];
 const ITEMS=[
 ["caixa","📦 Caixas de papelão"],["garrafa","🧴 Garrafas PET"],["tampinha","🔴 Tampinhas"],["panela","🍳 Panelas"],
 ["colher","🥄 Colheres"],["almofada","🛋️ Almofadas"],["lencol","🛏️ Lençol / cobertor"],["pregador","🧷 Pregadores"],
@@ -89,18 +89,20 @@ const A=[
 ["1-2a","Cesto de guardar",["cesto","pelucia","bola"],"10 min","Organização e comandos simples",["Espalhe pelúcias e bolas pelo tapete.","Peça: 'guarda a bola no cesto?'.","Comemore cada item guardado e nomeie todos."],"Itens leves e macios, sem peças pequenas."],
 ["1-2a","Fita no chão, caminho pra pisar",["fita"],"10 min","Equilíbrio e atenção",["Cole uma linha de fita adesiva no chão.","Ande sobre a linha devagar, de mãos dadas com ele.","Depois façam zigue-zague e pulem a linha juntos."],"Fita que não danifique o piso; retire depois da brincadeira."],
 ["1-2a","Balão que não cai",["balao"],"10 min","Coordenação olho-mão e turnos",["Encha um balão e jogue pra cima batendo de leve.","Incentive ele a bater de volta sem deixar cair.","Conte quantas batidas vocês conseguem."],"Balão estourado é risco de engasgo: recolha os pedaços na hora e nunca deixe sozinho."],
-["2-4a","Cidade de caixas",["caixa","papel","caneta"],"20 min","Imaginação e planejamento",["Junte caixas de tamanhos diferentes.","Desenhem portas e janelas e colem nas caixas.","Inventem quem mora em cada casa."],"Tesoura só com o adulto. Cola atóxica."],
-["2-4a","Água que passa",["agua","pote","garrafa"],"15 min","Medida, paciência e coordenação",["Na pia ou numa bacia, dois potes e uma garrafa.","Ele passa a água de um pro outro tentando não derramar.","Pergunte: 'qual tem mais agora?'."],"Supervisão constante perto de água. Chão seco pra não escorregar."],
-["2-4a","Caça às cores",["papel"],"15 min","Atenção e vocabulário de cores",["Mostre um papel de uma cor.","Ele procura pela casa algo da mesma cor e traz.","Troquem os papéis: ele escolhe a cor, você procura."],"Limite os cômodos da busca. Nada de subir em móveis."],
-["2-4a","Pista de almofadas",["almofada","bola"],"20 min","Equilíbrio e regras simples",["Espalhe almofadas como 'ilhas' no chão.","Ele atravessa pisando só nas ilhas, levando a bola.","Se cair no 'mar', volta e tenta de novo rindo."],"Almofadas firmes, longe de quinas."],
-["2-4a","Massa de farinha caseira",["farinha","agua","pote"],"20 min","Tato, força e imaginação",["Misture farinha e água aos poucos num pote até virar massa macia.","Amassem, enrolem cobrinhas e façam bolinhas.","Nomeiem as formas que aparecerem."],"Não é pra comer: supervisão e mãos lavadas antes e depois."],
-["2-4a","Gelo que derrete",["gelo","pote","colher"],"15 min","Ciência inicial e paciência",["Coloque cubos de gelo num pote.","Ele observa, toca com a colher e sente o frio.","Pergunte: 'o que tá acontecendo com o gelo?'."],"Cubos grandes, supervisão: gelo não é pra engolir inteiro."],
-["2-4a","Corda no chão, rio pra pular",["corda"],"15 min","Motricidade ampla e noção de distância",["Estique a corda no chão como um 'rio'.","Ele pula de um lado pro outro.","Aumente a 'largura do rio' aos poucos."],"Corda sempre no chão, nunca no pescoço ou amarrada no corpo."],
-["2-4a","Sombras com lanterna",["lanterna","lencol"],"15 min","Imaginação e linguagem",["Apague a luz e aponte a lanterna pra parede ou pro lençol esticado.","Faça sombras com as mãos: cachorro, coelho, borboleta.","Ele inventa a próxima sombra e você adivinha."],"Nunca aponte a luz direto nos olhos. Ambiente seguro no escuro."]
+["2a","Cidade de caixas",["caixa","papel","caneta"],"20 min","Imaginação e planejamento",["Junte caixas de tamanhos diferentes.","Desenhem portas e janelas e colem nas caixas.","Inventem quem mora em cada casa."],"Tesoura só com o adulto. Cola atóxica."],
+["3a","Água que passa",["agua","pote","garrafa"],"15 min","Medida, paciência e coordenação",["Na pia ou numa bacia, dois potes e uma garrafa.","Ele passa a água de um pro outro tentando não derramar.","Pergunte: 'qual tem mais agora?'."],"Supervisão constante perto de água. Chão seco pra não escorregar."],
+["4a","Caça às cores",["papel"],"15 min","Atenção e vocabulário de cores",["Mostre um papel de uma cor.","Ele procura pela casa algo da mesma cor e traz.","Troquem os papéis: ele escolhe a cor, você procura."],"Limite os cômodos da busca. Nada de subir em móveis."],
+["2a","Pista de almofadas",["almofada","bola"],"20 min","Equilíbrio e regras simples",["Espalhe almofadas como 'ilhas' no chão.","Ele atravessa pisando só nas ilhas, levando a bola.","Se cair no 'mar', volta e tenta de novo rindo."],"Almofadas firmes, longe de quinas."],
+["3a","Massa de farinha caseira",["farinha","agua","pote"],"20 min","Tato, força e imaginação",["Misture farinha e água aos poucos num pote até virar massa macia.","Amassem, enrolem cobrinhas e façam bolinhas.","Nomeiem as formas que aparecerem."],"Não é pra comer: supervisão e mãos lavadas antes e depois."],
+["4a","Gelo que derrete",["gelo","pote","colher"],"15 min","Ciência inicial e paciência",["Coloque cubos de gelo num pote.","Ele observa, toca com a colher e sente o frio.","Pergunte: 'o que tá acontecendo com o gelo?'."],"Cubos grandes, supervisão: gelo não é pra engolir inteiro."],
+["2a","Corda no chão, rio pra pular",["corda"],"15 min","Motricidade ampla e noção de distância",["Estique a corda no chão como um 'rio'.","Ele pula de um lado pro outro.","Aumente a 'largura do rio' aos poucos."],"Corda sempre no chão, nunca no pescoço ou amarrada no corpo."],
+["3a","Sombras com lanterna",["lanterna","lencol"],"15 min","Imaginação e linguagem",["Apague a luz e aponte a lanterna pra parede ou pro lençol esticado.","Faça sombras com as mãos: cachorro, coelho, borboleta.","Ele inventa a próxima sombra e você adivinha."],"Nunca aponte a luz direto nos olhos. Ambiente seguro no escuro."]
 ];
-let age="4-6m",sel=new Set();
+const _p=new URLSearchParams(location.search).get('idade');
+let age=AGES.some(a=>a[0]===_p)?_p:"4-6m",sel=new Set();
+const travada=!!_p&&AGES.some(a=>a[0]===_p);
 const agesEl=document.getElementById('ages'),itemsEl=document.getElementById('items'),selcount=document.getElementById('selcount');
-AGES.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip age'+(v===age?' sel':'');b.textContent=l;b.onclick=()=>{age=v;agesEl.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel');};agesEl.appendChild(b);});
+(travada?AGES.filter(a=>a[0]===age):AGES).forEach(([v,l])=>{const b=document.createElement('button');b.className='chip age'+(v===age?' sel':'');b.textContent=l;b.onclick=()=>{age=v;agesEl.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel');};agesEl.appendChild(b);});
 function updCount(){
  itemsEl.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',sel.has(c.dataset.v)));
  selcount.textContent=sel.size?('✅ '+sel.size+(sel.size===1?' item marcado':' itens marcados')+' — quanto mais marcar, mais combinações aparecem!'):'';

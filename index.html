@@ -145,19 +145,25 @@ const ITEMS=[
 ["🧸","Pelúcias / bonecos"],["👕","Roupas / tecidos"]
 ];
 const Q=[
-{q:"Quantos meses/anos tem seu filho ou sua filha?",hint:"Toca numa opção 👇",type:"one",o:[["👶","4 a 6 meses"],["🍼","6 a 12 meses"],["🚼","1 a 2 anos"],["🧒","2 a 4 anos"]]},
-{q:"O que mais pesa no seu dia hoje?",hint:"Sem julgamento, mãe. É pra gente te ajudar de verdade 💛",type:"one",o:[["📱","Ele(a) fica muito na tela"],["🤔","Não sei o que fazer pra estimular"],["🥱","Ele(a) fica entediado(a) rápido"],["⏰","Quero aproveitar melhor nosso tempo"]]},
+{q:"Quantos meses/anos tem seu filho ou sua filha?",hint:"Toca numa opção 👇",type:"one",o:[["👶","4 a 6 meses"],["🍼","6 a 12 meses"],["🚼","1 a 2 anos"],["🧒","2 anos"],["🎨","3 anos"],["🚀","4 anos"]]},
+{q:"O que mais pesa no seu dia hoje?",hint:"Sem julgamento, mãe. É pra gente te ajudar de verdade 💛",type:"one",pain:true},
 {q:"Quanto tempo por dia você consegue separar?",hint:"Pouquinho já faz diferença ✨",type:"one",o:[["⚡","5 minutinhos"],["🕙","10 a 15 min"],["🕒","20 a 30 min"],["🌈","Mais de 30 min"]]},
 {q:"O que você tem fácil em casa?",hint:"Marca tudo o que tiver — pode combinar vários itens! 🏠",type:"many"}
 ];
 let i=0,ans=[null,null,null,[]];
+function painOptions(){
+ const a=ans[0]||'';
+ if(a.includes('meses'))return [["🤔","Não sei como estimular nessa fase"],["😢","Ele(a) chora e eu não sei o que fazer"],["🍼","Quero ajudar ele(a) a se desenvolver bem"],["⏰","Quero aproveitar melhor nosso tempo"]];
+ if(a==='1 a 2 anos')return [["📱","Ele(a) fica muito na tela"],["🤔","Não sei o que fazer pra estimular"],["🥱","Ele(a) fica entediado(a) rápido"],["⏰","Quero aproveitar melhor nosso tempo"]];
+ return [["📱","Ele(a) fica muito na tela"],["🥱","Ele(a) fica entediado(a) rápido"],["🎒","Quero preparar ele(a) pra escola"],["⏰","Quero aproveitar melhor nosso tempo"]];
+}
 const step=document.getElementById('step'),next=document.getElementById('next'),bar=document.getElementById('bar');
 function render(){
  bar.style.width=(i/Q.length*100)+'%';
  const cur=Q[i];
  let html='<div class="q">'+(i+1)+'. '+cur.q+'</div><p class="qhint">'+cur.hint+'</p>';
  if(cur.type==='one'){
-   html+='<div class="opts">'+cur.o.map(o=>'<button class="opt" data-v="'+o[1]+'"><span class="ico">'+o[0]+'</span>'+o[1]+'</button>').join('')+'</div>';
+   html+='<div class="opts">'+(cur.pain?painOptions():cur.o).map(o=>'<button class="opt" data-v="'+o[1]+'"><span class="ico">'+o[0]+'</span>'+o[1]+'</button>').join('')+'</div>';
    step.innerHTML=html; next.disabled=!ans[i];
    step.querySelectorAll('.opt').forEach(b=>{
      if(ans[i]===b.dataset.v)b.classList.add('sel');
@@ -204,10 +210,30 @@ next.onclick=()=>{
    loading.classList.add('hidden');
    const itens=ans[3].length>4?ans[3].slice(0,4).join(', ').toLowerCase()+' e mais '+(ans[3].length-4)+' itens':ans[3].join(', ').toLowerCase();
    document.getElementById('profile').textContent='🎯 Sua recomendação: atividades pra '+ans[0]+', em sessões de '+ans[2].toLowerCase()+', usando '+itens+' — sem tela, sem compra nova, sem complicação.';
+   renderStats();
    document.getElementById('ageNote').textContent='Sistema + e-book de '+ans[0]+'. Pagamento único.';const r=document.getElementById('result');r.classList.remove('hidden');
    r.scrollIntoView({behavior:'smooth'});
  },2900);
 };
+function renderStats(){
+ const a=ans[0]||'';let cards;
+ if(a.includes('meses'))cards=[
+  ['Vai e volta','É na troca com você — olhar, responder, brincar junto — que o cérebro do seu bebê mais se desenvolve.','Harvard Center on the Developing Child'],
+  ['Zero tela','é a recomendação até os 2 anos de idade.','Sociedade Brasileira de Pediatria (SBP)'],
+  ['Todo dia','Poucos minutos de estimulação diária valem mais que uma tarde inteira uma vez por semana.','Desenvolvimento na primeira infância'],
+  ['Seu colo','É o melhor brinquedo dessa fase: voz, toque e olhar constroem o vínculo e a linguagem.','Harvard Center on the Developing Child']];
+ else if(a==='1 a 2 anos')cards=[
+  ['78%','das crianças de 0 a 3 anos são expostas a telas todos os dias no Brasil.','Fundação Maria Cecilia Souto Vidigal + Datafolha, 2025'],
+  ['Zero tela','é a recomendação até os 2 anos de idade.','Sociedade Brasileira de Pediatria (SBP)'],
+  ['180 min','de brincadeira ativa por dia para crianças de 1 a 4 anos.','Organização Mundial da Saúde (OMS)'],
+  ['Vai e volta','É na troca com você que o cérebro do seu filho mais se desenvolve.','Harvard Center on the Developing Child']];
+ else cards=[
+  ['180 min','de brincadeira ativa por dia para crianças de 1 a 4 anos.','Organização Mundial da Saúde (OMS)'],
+  ['Tela demais','tira tempo de brincar, conversar e se mexer — o que constrói linguagem e atenção.','Sociedade Brasileira de Pediatria (SBP)'],
+  ['Brincar junto','desenvolve linguagem, paciência, imaginação e preparo pra escola.','Harvard Center on the Developing Child'],
+  ['Todo dia','Atividade certa na idade certa, com o que já está na sua gaveta.','Cresce Brincando']];
+ document.getElementById('statsGrid').innerHTML=cards.map(c=>'<div class="statcard"><div class="stat">'+c[0]+'</div><p>'+c[1]+'</p><div class="src">'+c[2]+'</div></div>').join('');
+}
 render();
 /* bumps */
 let kidAge=null;
@@ -219,7 +245,7 @@ function upd(){
  
 }
 document.querySelectorAll('.bumpck').forEach(c=>c.onchange=upd);upd();
-const CHECKOUTS={'4 a 6 meses':'','6 a 12 meses':'','1 a 2 anos':'','2 a 4 anos':''};
+const CHECKOUTS={'4 a 6 meses':'','6 a 12 meses':'','1 a 2 anos':'','2 anos':'','3 anos':'','4 anos':''}; /* um checkout Kiwify por idade */
 </script></body></html>
 
 <!-- v2 2026-12-13 -->
