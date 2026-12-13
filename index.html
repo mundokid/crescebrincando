@@ -1,87 +1,235 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cresce Brincando — desenvolvimento com o que você tem em casa</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7ed;color:#292524;line-height:1.5}
-.wrap{max-width:560px;margin:auto;padding:20px 16px 48px}.badge{display:inline-block;background:#ffedd5;color:#9a3412;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
-h1{font-size:32px;line-height:1.15;margin:12px 0}h2{font-size:22px;margin:28px 0 8px}.sub{font-size:17px;color:#57534e}
-.card{background:#fff;border:1px solid #fed7aa;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 4px 18px rgba(154,52,18,.06)}
-.q{font-weight:800;font-size:18px;margin-bottom:12px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt{border:2px solid #e7e5e4;background:#fff;border-radius:14px;padding:14px 10px;font-size:16px;cursor:pointer;text-align:center}
-.opt.sel{border-color:#ea580c;background:#fff7ed;font-weight:700}
-.progress{height:8px;background:#e7e5e4;border-radius:99px;overflow:hidden;margin:14px 0}.bar{height:100%;background:#ea580c;width:0;transition:.3s}
-.btn{display:block;width:100%;background:#ea580c;color:#fff;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}
-.btn:disabled{opacity:.45}.price{font-size:36px;font-weight:900;color:#9a3412}.small{font-size:13px;color:#78716c}
-.stat{font-size:30px;font-weight:900;color:#ea580c}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-ul{padding-left:20px}.hidden{display:none}.bump{display:flex;gap:10px;align-items:flex-start;border:1px dashed #fdba74;border-radius:14px;padding:12px;margin:10px 0;background:#fffbeb}
-footer{font-size:12px;color:#a8a29e;margin-top:32px}
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cresce Brincando — desenvolvimento com o que você tem em casa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#3d2c29;line-height:1.5;background:linear-gradient(180deg,#fff3e2 0,#ffeef4 45%,#eaf6ff 100%);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:
+radial-gradient(circle at 8% 6%,rgba(255,183,77,.35) 0 46px,transparent 47px),
+radial-gradient(circle at 94% 14%,rgba(129,199,255,.35) 0 54px,transparent 55px),
+radial-gradient(circle at 88% 82%,rgba(255,138,171,.28) 0 60px,transparent 61px),
+radial-gradient(circle at 4% 90%,rgba(149,225,168,.32) 0 52px,transparent 53px)}
+.wrap{position:relative;max-width:560px;margin:auto;padding:22px 16px 52px}
+.logo{text-align:center;font-family:'Fredoka',sans-serif;font-size:30px;font-weight:700;color:#e65100}
+.logo span{color:#0288d1}
+.badge{display:block;width:fit-content;margin:10px auto 0;background:#fff;color:#ad1457;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:900;box-shadow:0 3px 10px rgba(173,20,87,.12)}
+h1{font-family:'Fredoka',sans-serif;font-size:34px;line-height:1.15;margin:16px 0 8px;text-align:center;color:#4e342e}
+h1 em{font-style:normal;color:#e65100}
+.sub{font-size:17px;color:#6d4c41;text-align:center;margin:0 4px}
+.card{background:rgba(255,255,255,.96);border:3px solid #ffe0b2;border-radius:26px;padding:20px 18px;margin:18px 0;box-shadow:0 10px 26px rgba(230,81,0,.10)}
+.progress{height:12px;background:#f3e5f5;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffb74d,#ff8a65,#f06292);transition:width .35s}
+.q{font-family:'Fredoka',sans-serif;font-weight:600;font-size:23px;line-height:1.25;margin-bottom:6px;color:#4e342e}
+.qhint{font-size:14px;color:#8d6e63;margin:0 0 14px;font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:3px solid #f1e4da;background:#fffdf9;border-radius:20px;padding:18px 10px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;color:#5d4037;cursor:pointer;text-align:center;transition:.15s}
+.opt .ico{display:block;font-size:30px;margin-bottom:6px}
+.opt:active{transform:scale(.97)}
+.opt.sel{border-color:#fb8c00;background:#fff3e0;box-shadow:0 6px 14px rgba(251,140,0,.22)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:3px solid #f1e4da;background:#fffdf9;border-radius:999px;padding:10px 14px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:#5d4037;cursor:pointer;transition:.15s}
+.chip:active{transform:scale(.96)}
+.chip.sel{border-color:#29b6f6;background:#e1f5fe;color:#01579b;box-shadow:0 5px 12px rgba(41,182,246,.25)}
+.selcount{font-size:14px;font-weight:900;color:#0288d1;margin:12px 2px 0;min-height:20px}
+.btn{display:block;width:100%;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;border:0;border-bottom:5px solid #2e7d32;border-radius:20px;padding:17px;font-family:'Fredoka',sans-serif;font-size:20px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;margin-top:16px}
+.btn:active{transform:translateY(2px);border-bottom-width:3px}
+.btn:disabled{opacity:.4}
+.btn.ghost{background:#fff;color:#e65100;border:3px solid #ffcc80;border-bottom:5px solid #ffb74d;font-size:16px;padding:12px}
+.small{font-size:13px;color:#8d6e63}
+.hidden{display:none!important}
+/* buffering */
+.loading{text-align:center;padding:34px 18px}
+.ring{width:92px;height:92px;margin:6px auto 18px;border-radius:50%;border:10px solid #ffe0b2;border-top-color:#fb8c00;border-right-color:#f06292;animation:spin 1s linear infinite;display:flex;align-items:center;justify-content:center;font-size:38px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring span{animation:spin 1s linear infinite reverse}
+.loadstep{font-family:'Fredoka',sans-serif;font-size:21px;font-weight:600;color:#4e342e;min-height:30px}
+.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffb74d;margin:14px 4px 0;animation:bounce 1s infinite}
+.dots i:nth-child(2){background:#f06292;animation-delay:.15s}.dots i:nth-child(3){background:#29b6f6;animation-delay:.3s}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+/* stats */
+h2{font-family:'Fredoka',sans-serif;font-size:26px;font-weight:600;margin:30px 0 6px;text-align:center;color:#4e342e}
+.lead{text-align:center;color:#6d4c41;margin:0 6px 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.statcard{background:#fff;border-radius:22px;padding:16px 14px;text-align:center;box-shadow:0 8px 20px rgba(93,64,55,.08);border-top:7px solid #ffb74d}
+.statcard:nth-child(2){border-top-color:#f06292}.statcard:nth-child(3){border-top-color:#29b6f6}.statcard:nth-child(4){border-top-color:#66bb6a}
+.stat{font-family:'Fredoka',sans-serif;font-size:30px;font-weight:700;color:#e65100;line-height:1.1}
+.statcard:nth-child(2) .stat{color:#c2185b}.statcard:nth-child(3) .stat{color:#0277bd}.statcard:nth-child(4) .stat{color:#2e7d32}
+.statcard p{margin:7px 0 4px;font-size:14.5px;font-weight:700;color:#5d4037}
+.src{font-size:11.5px;color:#a1887f;font-weight:700}
+/* oferta */
+.profile{background:#e8f5e9;border:3px dashed #81c784;border-radius:20px;padding:14px 16px;font-weight:800;color:#33691e}
+ul{padding-left:20px}li{margin:6px 0}
+.price{font-family:'Fredoka',sans-serif;font-size:46px;font-weight:700;color:#e65100;margin:8px 0 0;line-height:1}
+.bump{display:block;border:3px dashed #ffcc80;border-radius:20px;padding:14px;margin:12px 0;background:#fffaf0;cursor:pointer}
+.bump input{width:22px;height:22px;accent-color:#43a047;vertical-align:-5px;margin-right:8px}
+.bump .plus{color:#2e7d32;font-weight:900}
+.bump.on{border-color:#66bb6a;background:#f1f8e9}
+.kidage{margin:12px 0 2px 30px}
+.kidage p{margin:0 0 8px;font-weight:900;color:#ad1457;font-size:14.5px}
+.kidage .chip{padding:8px 12px;font-size:14px}
+.total{font-family:'Fredoka',sans-serif;font-size:23px;font-weight:600;text-align:center;margin:16px 0 0}
+footer{font-size:12px;color:#a1887f;margin-top:34px;text-align:center}
 </style></head><body><div class="wrap">
-<span class="badge">Para mães de crianças de 4 meses a 4 anos</span>
-<h1>Seu filho não precisa de brinquedo caro pra se desenvolver.</h1>
-<p class="sub">Ele precisa de você, de alguns minutos por dia e do que você já tem em casa. Responde 4 perguntas rapidinhas e a gente monta o caminho pra sua realidade.</p>
+<div class="logo">Cresce <span>Brincando</span> 🧸</div>
+<span class="badge">💛 Para mães de crianças de 4 meses a 4 anos</span>
+<h1>Seu filho não precisa de brinquedo caro pra <em>se desenvolver</em>.</h1>
+<p class="sub">Ele precisa de você, de alguns minutos por dia e do que você já tem em casa. Responde 4 perguntinhas e a gente monta o caminho pra sua realidade.</p>
 
 <div class="card" id="quiz">
 <div class="progress"><div class="bar" id="bar"></div></div>
 <div id="step"></div>
-<button class="btn" id="next" disabled>Continuar</button>
-<p class="small" style="text-align:center">4 perguntas • só tocar • menos de 1 minuto</p>
+<button class="btn" id="next" disabled>Continuar ➜</button>
+<p class="small" style="text-align:center;margin:12px 0 0">4 perguntas • só tocar • menos de 1 minuto</p>
 </div>
 
-<div id="offer" class="hidden">
+<div class="card loading hidden" id="loading">
+<div class="ring"><span>🧩</span></div>
+<div class="loadstep" id="loadstep">Analisando o perfil do seu filho…</div>
+<p class="small" id="loadsub">Cruzando a idade, o seu tempo e o que você tem em casa</p>
+<div class="dots"><i></i><i></i><i></i></div>
+</div>
+
+<div id="result" class="hidden">
+<h2>Por que agir agora, mãe 💛</h2>
+<p class="lead">Antes da nossa sugestão pra você, olha o que a ciência e os dados mostram:</p>
+<div class="grid">
+<div class="statcard"><div class="stat">78%</div><p>das crianças de 0 a 3 anos são expostas a telas todos os dias no Brasil.</p><div class="src">Fundação Maria Cecilia Souto Vidigal + Datafolha, 2025</div></div>
+<div class="statcard"><div class="stat">Zero tela</div><p>é a recomendação até os 2 anos de idade.</p><div class="src">Sociedade Brasileira de Pediatria (SBP)</div></div>
+<div class="statcard"><div class="stat">180 min</div><p>de brincadeira ativa por dia para crianças de 1 a 4 anos.</p><div class="src">Organização Mundial da Saúde (OMS)</div></div>
+<div class="statcard"><div class="stat">Vai e volta</div><p>É na troca com você — olhar, responder, brincar junto — que o cérebro do seu filho mais se desenvolve.</p><div class="src">Harvard Center on the Developing Child (“serve and return”)</div></div>
+</div>
+<p class="lead" style="margin-top:16px">Você não precisa de horas livres nem de material caro. Precisa da <strong>atividade certa, na idade certa</strong>, com o que já está na sua gaveta.</p>
+
 <div class="card">
-<h2 id="offerTitle">Pronto, mãe. 💛</h2>
-<p id="offerText"></p>
-<p>Você recebe os <strong>dois juntos, pelo mesmo preço</strong>: o <strong>sistema</strong> (entra no celular, escolhe a idade e o que tem em casa, e ele mostra a atividade do dia) e o <strong>e-book</strong> com o mesmo conteúdo pra guardar. Você usa o que preferir.</p>
+<h2 style="margin-top:0">Pronto, mãe! 🎉</h2>
+<div class="profile" id="profile"></div>
+<p>Você recebe os <strong>dois juntos, pelo mesmo preço</strong>: o <strong>sistema</strong> (entra no celular, escolhe a idade e marca o que tem em casa — pode combinar vários itens — e ele mostra as atividades que dá pra fazer agora) e o <strong>e-book</strong> com o mesmo conteúdo pra guardar. Você usa o que preferir.</p>
 <ul>
-<li>Atividades por idade: 4–6 meses, 6–12 meses, 1–2 anos e 2–4 anos</li>
-<li>Só itens comuns de casa: colher, pote, pano, caixa, garrafa, almofada…</li>
-<li>Passo a passo simples, tempo estimado e o que desenvolve</li>
-<li>Cuidados de segurança em cada atividade</li>
+<li>🧒 Atividades por idade: 4–6 meses, 6–12 meses, 1–2 anos e 2–4 anos</li>
+<li>🏠 Só itens comuns de casa — dezenas de opções pra você marcar</li>
+<li>📋 Passo a passo simples, tempo estimado e o que desenvolve</li>
+<li>🛡️ Cuidados de segurança em cada atividade</li>
 </ul>
 <p class="price">R$ 27</p>
 <p class="small">Sistema + e-book juntos. Pagamento único.</p>
-<label class="bump"><input type="checkbox" class="bumpck" value="14.90"><span><strong>Plano de 30 dias pronto</strong> — uma atividade por dia, sem pensar. <strong>+R$ 14,90</strong></span></label>
-<label class="bump"><input type="checkbox" class="bumpck" value="9.90"><span><strong>Outro filho, outra idade</strong> — atividades pra segunda criança também. <strong>+R$ 9,90</strong></span></label>
-<label class="bump"><input type="checkbox" class="bumpck" value="12.90"><span><strong>Kit imprimir</strong> — fichas e desenhos pra imprimir em casa. <strong>+R$ 12,90</strong></span></label>
-<p><strong>Total: <span id="total">R$ 27,00</span></strong></p>
-<button class="btn" id="buy">Quero começar hoje</button>
-<p class="small" id="buyNote" style="text-align:center">Versão de teste — checkout em breve.</p>
-<p style="text-align:center"><a href="sistema.html">Ver o sistema funcionando (teste) →</a></p>
+
+<label class="bump" id="bumpPlano"><input type="checkbox" class="bumpck" value="14.90"><span><strong>🗓️ Plano de 30 dias pronto</strong> — uma atividade por dia, na ordem certa pra idade do seu filho, sem você precisar pensar. <span class="plus">+R$ 14,90</span></span></label>
+
+<div class="bump" id="bumpOutro">
+<label style="cursor:pointer"><input type="checkbox" class="bumpck" id="ckOutro" value="9.90"><span><strong>👧👦 Outro filho, outra idade</strong> — atividades certinhas pra sua segunda criança também. <span class="plus">+R$ 9,90</span></span></label>
+<div class="kidage hidden" id="kidage">
+<p>Quantos meses/anos tem sua segunda criança?</p>
+<div class="chips" id="kidageChips"></div>
+</div>
 </div>
 
-<h2>Por que isso importa agora</h2>
-<div class="grid">
-<div class="card"><div class="stat">78%</div><p>das crianças de 0 a 3 anos são expostas a telas todos os dias no Brasil.</p><p class="small">Fundação Maria Cecilia Souto Vidigal + Datafolha, 2025</p></div>
-<div class="card"><div class="stat">Zero tela</div><p>é a recomendação até os 2 anos de idade.</p><p class="small">Sociedade Brasileira de Pediatria (SBP)</p></div>
-<div class="card"><div class="stat">180 min</div><p>de brincadeira ativa por dia para crianças de 1 a 4 anos.</p><p class="small">Organização Mundial da Saúde (OMS)</p></div>
-<div class="card"><div class="stat">Vai e volta</div><p>É na troca com você — olhar, responder, brincar junto — que o cérebro do seu filho mais se desenvolve.</p><p class="small">Harvard Center on the Developing Child (“serve and return”)</p></div>
+<label class="bump"><input type="checkbox" class="bumpck" value="12.90"><span><strong>🖨️ Kit imprimir</strong> — fichas e desenhos pra imprimir em casa. <span class="plus">+R$ 12,90</span></span></label>
+
+<p class="total">Total: <span id="total">R$ 27,00</span></p>
+<button class="btn" id="buy">Quero começar hoje 💛</button>
+<p class="small" id="buyNote" style="text-align:center">Versão de teste — checkout em breve.</p>
+<a class="btn ghost" href="sistema.html">Ver o sistema funcionando (teste) →</a>
 </div>
-<p>Você não precisa de horas livres nem de material caro. Precisa da atividade certa, na idade certa, com o que já está na sua gaveta.</p>
 </div>
+
 <footer>Cresce Brincando • Conteúdo educativo de estimulação em casa. Não substitui acompanhamento pediátrico ou terapêutico. Em caso de dúvida sobre o desenvolvimento do seu filho ou da sua filha, procure o pediatra.</footer>
 </div>
 <script>
-const Q=[
-{q:"Quantos meses/anos tem seu filho ou sua filha?",o:["4 a 6 meses","6 a 12 meses","1 a 2 anos","2 a 4 anos"]},
-{q:"O que mais pesa no seu dia hoje?",o:["Ele(a) fica muito na tela","Não sei o que fazer pra estimular","Ele(a) fica entediado(a) rápido","Quero aproveitar melhor nosso tempo"]},
-{q:"Quanto tempo por dia você consegue separar?",o:["5 minutinhos","10 a 15 min","20 a 30 min","Mais de 30 min"]},
-{q:"O que você tem fácil em casa?",o:["Potes e colheres","Caixas e garrafas","Panos e almofadas","Um pouco de tudo"]}
+const ITEMS=[
+["📦","Caixas de papelão"],["🧴","Garrafas PET"],["🔴","Tampinhas"],["🍳","Panelas e colheres"],
+["🛋️","Almofadas"],["🛏️","Lençol / cobertor"],["🧷","Pregadores"],["🧻","Rolos de papel"],
+["🥣","Potes plásticos"],["🍚","Arroz / feijão cru"],["☁️","Algodão"],["🧽","Esponja"],
+["🪣","Balde / bacia"],["💧","Água"],["🩹","Fita adesiva"],["✏️","Papel e caneta"],
+["🧦","Meias"],["🪇","Garrafa com grãos"],["🪞","Espelho"],["📚","Livros"],
+["⚽","Bolas"],["🧶","Corda / barbante"],["🌾","Farinha / massa"],["🧊","Gelo"],
+["🔦","Lanterna"],["🧺","Cesto / caixa organizadora"],["🥄","Colheres de pau"],["🎈","Balões"],
+["🧸","Pelúcias / bonecos"],["👕","Roupas / tecidos"]
 ];
-let i=0,ans=[];
+const Q=[
+{q:"Quantos meses/anos tem seu filho ou sua filha?",hint:"Toca numa opção 👇",type:"one",o:[["👶","4 a 6 meses"],["🍼","6 a 12 meses"],["🚼","1 a 2 anos"],["🧒","2 a 4 anos"]]},
+{q:"O que mais pesa no seu dia hoje?",hint:"Sem julgamento, mãe. É pra gente te ajudar de verdade 💛",type:"one",o:[["📱","Ele(a) fica muito na tela"],["🤔","Não sei o que fazer pra estimular"],["🥱","Ele(a) fica entediado(a) rápido"],["⏰","Quero aproveitar melhor nosso tempo"]]},
+{q:"Quanto tempo por dia você consegue separar?",hint:"Pouquinho já faz diferença ✨",type:"one",o:[["⚡","5 minutinhos"],["🕙","10 a 15 min"],["🕒","20 a 30 min"],["🌈","Mais de 30 min"]]},
+{q:"O que você tem fácil em casa?",hint:"Marca tudo o que tiver — pode combinar vários itens! 🏠",type:"many"}
+];
+let i=0,ans=[null,null,null,[]];
 const step=document.getElementById('step'),next=document.getElementById('next'),bar=document.getElementById('bar');
 function render(){
  bar.style.width=(i/Q.length*100)+'%';
- step.innerHTML='<div class="q">'+(i+1)+'. '+Q[i].q+'</div><div class="opts">'+Q[i].o.map((o,j)=>'<button class="opt" data-j="'+j+'">'+o+'</button>').join('')+'</div>';
- next.disabled=true; next.textContent=i===Q.length-1?'Ver minha recomendação':'Continuar';
- document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ans[i]=Q[i].o[+b.dataset.j];next.disabled=false;});
+ const cur=Q[i];
+ let html='<div class="q">'+(i+1)+'. '+cur.q+'</div><p class="qhint">'+cur.hint+'</p>';
+ if(cur.type==='one'){
+   html+='<div class="opts">'+cur.o.map(o=>'<button class="opt" data-v="'+o[1]+'"><span class="ico">'+o[0]+'</span>'+o[1]+'</button>').join('')+'</div>';
+   step.innerHTML=html; next.disabled=!ans[i];
+   step.querySelectorAll('.opt').forEach(b=>{
+     if(ans[i]===b.dataset.v)b.classList.add('sel');
+     b.onclick=()=>{step.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ans[i]=b.dataset.v;next.disabled=false;};
+   });
+ }else{
+   html+='<div class="chips">'+ITEMS.map(it=>'<button class="chip" data-v="'+it[1]+'">'+it[0]+' '+it[1]+'</button>').join('')+'</div>'
+        +'<button class="chip" id="allItems" style="margin-top:12px;border-color:#ffcc80;background:#fff3e0">✨ Tenho um pouco de tudo</button>'
+        +'<div class="selcount" id="selcount"></div>';
+   step.innerHTML=html;
+   const upd=()=>{
+     step.querySelectorAll('.chip[data-v]').forEach(c=>c.classList.toggle('sel',ans[3].includes(c.dataset.v)));
+     const n=ans[3].length;
+     document.getElementById('selcount').textContent=n?('✅ '+n+(n===1?' item marcado':' itens marcados')+' — dá pra combinar muita brincadeira!'):'';
+     next.disabled=n===0;
+   };
+   step.querySelectorAll('.chip[data-v]').forEach(c=>c.onclick=()=>{
+     const v=c.dataset.v;
+     ans[3]=ans[3].includes(v)?ans[3].filter(x=>x!==v):[...ans[3],v];
+     upd();
+   });
+   document.getElementById('allItems').onclick=()=>{ans[3]=ITEMS.map(x=>x[1]);upd();};
+   upd();
+ }
+ next.textContent=i===Q.length-1?'Ver minha recomendação 🎁':'Continuar ➜';
 }
 next.onclick=()=>{
- if(i<Q.length-1){i++;render();return;}
+ if(i<Q.length-1){i++;render();window.scrollTo({top:0,behavior:'smooth'});return;}
  bar.style.width='100%';
  document.getElementById('quiz').classList.add('hidden');
- const offer=document.getElementById('offer');offer.classList.remove('hidden');
- document.getElementById('offerText').textContent='Pra idade de '+ans[0]+', com '+ans[2].toLowerCase()+' por dia e usando '+ans[3].toLowerCase()+', o Cresce Brincando monta atividades simples pra você fazer junto — sem tela, sem compra nova, sem complicação.';
- offer.scrollIntoView({behavior:'smooth'});
+ const loading=document.getElementById('loading');loading.classList.remove('hidden');
+ loading.scrollIntoView({behavior:'smooth'});
+ const steps=[
+  ['Analisando o perfil do seu filho…','Idade: '+ans[0]],
+  ['Cruzando com o seu tempo…',ans[2]+' por dia, do jeitinho que cabe na sua rotina'],
+  ['Combinando os itens da sua casa…',ans[3].length+(ans[3].length===1?' item marcado':' itens marcados')+' — achamos as melhores combinações'],
+  ['Montando a melhor sugestão pra vocês…','Quase lá, mãe 💛']
+ ];
+ let s=0;const ls=document.getElementById('loadstep'),lsub=document.getElementById('loadsub');
+ ls.textContent=steps[0][0];lsub.textContent=steps[0][1];
+ const timer=setInterval(()=>{s++;if(s<steps.length){ls.textContent=steps[s][0];lsub.textContent=steps[s][1];}},700);
+ setTimeout(()=>{
+   clearInterval(timer);
+   loading.classList.add('hidden');
+   const itens=ans[3].length>4?ans[3].slice(0,4).join(', ').toLowerCase()+' e mais '+(ans[3].length-4)+' itens':ans[3].join(', ').toLowerCase();
+   document.getElementById('profile').textContent='🎯 Sua recomendação: atividades pra '+ans[0]+', em sessões de '+ans[2].toLowerCase()+', usando '+itens+' — sem tela, sem compra nova, sem complicação.';
+   const r=document.getElementById('result');r.classList.remove('hidden');
+   r.scrollIntoView({behavior:'smooth'});
+ },2900);
 };
 render();
-function upd(){let t=27;document.querySelectorAll('.bumpck:checked').forEach(c=>t+=+c.value);document.getElementById('total').textContent='R$ '+t.toFixed(2).replace('.',',');}
-document.querySelectorAll('.bumpck').forEach(c=>c.onchange=upd);
-document.getElementById('buy').onclick=()=>{document.getElementById('buyNote').textContent='Estamos finalizando o pagamento. Em breve você compra por aqui. 💛';};
+/* bumps */
+let kidAge=null;
+const kidage=document.getElementById('kidage'),ckOutro=document.getElementById('ckOutro');
+['4 a 6 meses','6 a 12 meses','1 a 2 anos','2 a 4 anos','5 anos ou mais'].forEach(a=>{
+ const b=document.createElement('button');b.className='chip';b.textContent=a;
+ b.onclick=e=>{e.preventDefault();kidAge=a;kidage.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel');};
+ document.getElementById('kidageChips').appendChild(b);
+});
+function upd(){
+ let t=27;document.querySelectorAll('.bumpck:checked').forEach(c=>t+=+c.value);
+ document.getElementById('total').textContent='R$ '+t.toFixed(2).replace('.',',');
+ document.querySelectorAll('.bump').forEach(b=>{const c=b.querySelector('.bumpck');b.classList.toggle('on',!!(c&&c.checked));});
+ kidage.classList.toggle('hidden',!ckOutro.checked);
+}
+document.querySelectorAll('.bumpck').forEach(c=>c.onchange=upd);upd();
+document.getElementById('buy').onclick=()=>{
+ const note=document.getElementById('buyNote');
+ if(ckOutro.checked&&!kidAge){note.textContent='💛 Só falta a idade da sua segunda criança ali em cima, pra gente montar as atividades certinhas pra ela.';kidage.scrollIntoView({behavior:'smooth'});return;}
+ note.textContent='Estamos finalizando o pagamento. Em breve você compra por aqui. 💛';
+};
 </script></body></html>

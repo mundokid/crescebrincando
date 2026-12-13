@@ -1,54 +1,135 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cresce Brincando — Sistema de atividades</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7ed;color:#292524;line-height:1.5}
-.wrap{max-width:640px;margin:auto;padding:20px 16px 48px}h1{font-size:28px;margin:8px 0}.sub{color:#57534e}
-.card{background:#fff;border:1px solid #fed7aa;border-radius:18px;padding:18px;margin:14px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:2px solid #e7e5e4;background:#fff;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer}
-.chip.sel{border-color:#ea580c;background:#fff7ed;font-weight:700}
-.act h3{margin:0 0 6px;font-size:19px}.meta{font-size:13px;color:#9a3412;font-weight:700}
-ol{padding-left:20px}.safe{background:#fef2f2;border-radius:12px;padding:10px 12px;font-size:14px}
-.btn{display:block;width:100%;background:#ea580c;color:#fff;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800;cursor:pointer}
-.small{font-size:13px;color:#78716c}
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cresce Brincando — Sistema de atividades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#3d2c29;line-height:1.5;background:linear-gradient(180deg,#fff3e2 0,#ffeef4 45%,#eaf6ff 100%);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:
+radial-gradient(circle at 8% 6%,rgba(255,183,77,.35) 0 46px,transparent 47px),
+radial-gradient(circle at 94% 14%,rgba(129,199,255,.35) 0 54px,transparent 55px),
+radial-gradient(circle at 88% 82%,rgba(255,138,171,.28) 0 60px,transparent 61px),
+radial-gradient(circle at 4% 90%,rgba(149,225,168,.32) 0 52px,transparent 53px)}
+.wrap{position:relative;max-width:640px;margin:auto;padding:22px 16px 52px}
+.logo{text-align:center;font-family:'Fredoka',sans-serif;font-size:32px;font-weight:700;color:#e65100}
+.logo span{color:#0288d1}
+.sub{text-align:center;color:#6d4c41;font-size:16.5px;margin:8px 4px 4px}
+.card{background:rgba(255,255,255,.96);border:3px solid #ffe0b2;border-radius:26px;padding:18px;margin:16px 0;box-shadow:0 10px 26px rgba(230,81,0,.08)}
+.card h2{font-family:'Fredoka',sans-serif;font-size:20px;font-weight:600;margin:0 0 12px;color:#4e342e}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:3px solid #f1e4da;background:#fffdf9;border-radius:999px;padding:10px 14px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:#5d4037;cursor:pointer;transition:.15s}
+.chip:active{transform:scale(.96)}
+.chip.sel{border-color:#29b6f6;background:#e1f5fe;color:#01579b;box-shadow:0 5px 12px rgba(41,182,246,.25)}
+.chip.age.sel{border-color:#fb8c00;background:#fff3e0;color:#bf360c;box-shadow:0 5px 12px rgba(251,140,0,.25)}
+.btn{display:block;width:100%;background:linear-gradient(180deg,#66bb6a,#43a047);color:#fff;border:0;border-bottom:5px solid #2e7d32;border-radius:20px;padding:17px;font-family:'Fredoka',sans-serif;font-size:20px;font-weight:600;cursor:pointer;margin-top:6px}
+.btn:active{transform:translateY(2px);border-bottom-width:3px}
+.small{font-size:13px;color:#8d6e63}
+.selcount{font-size:14px;font-weight:900;color:#0288d1;margin:12px 2px 0;min-height:20px}
+.act{border-color:#c8e6c9}
+.act h3{font-family:'Fredoka',sans-serif;font-size:21px;font-weight:600;margin:0 0 6px;color:#33691e}
+.act.partial{border-color:#ffe0b2}.act.partial h3{color:#bf360c}
+.meta{font-size:13.5px;color:#ad1457;font-weight:900}
+.tag{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:900;margin-bottom:8px}
+.tag.now{background:#e8f5e9;color:#2e7d32}.tag.miss{background:#fff3e0;color:#e65100}
+ol{padding-left:22px}li{margin:5px 0}
+.safe{background:#fff8e1;border:2px dashed #ffcc80;border-radius:14px;padding:10px 12px;font-size:14px}
+.need{font-weight:800;color:#5d4037}
+.secttl{font-family:'Fredoka',sans-serif;font-size:22px;font-weight:600;text-align:center;margin:26px 0 4px;color:#4e342e}
 </style></head><body><div class="wrap">
-<h1>Cresce Brincando 💛</h1>
-<p class="sub">Escolhe a idade do seu filho ou da sua filha e o que você tem em casa hoje. O sistema mostra o que dá pra fazer agora.</p>
+<div class="logo">Cresce <span>Brincando</span> 🧸</div>
+<p class="sub">Escolhe a idade do seu filho ou da sua filha e marca <strong>tudo o que você tem em casa hoje</strong> — pode combinar vários itens. O sistema mostra o que dá pra fazer agora. 💛</p>
 
-<div class="card"><strong>1. Idade</strong><div class="chips" id="ages" style="margin-top:10px"></div></div>
-<div class="card"><strong>2. O que tem em casa hoje?</strong><div class="chips" id="items" style="margin-top:10px"></div>
-<p class="small">Se não marcar nada, mostramos todas da idade.</p></div>
-<button class="btn" id="go">Mostrar atividades</button>
+<div class="card"><h2>1. Quantos meses/anos? 👶</h2><div class="chips" id="ages"></div></div>
+<div class="card"><h2>2. O que tem em casa hoje? 🏠</h2><div class="chips" id="items"></div>
+<button class="chip" id="allItems" style="margin-top:12px;border-color:#ffcc80;background:#fff3e0">✨ Tenho um pouco de tudo</button>
+<button class="chip" id="clearItems" style="margin-top:12px">Limpar</button>
+<div class="selcount" id="selcount"></div>
+<p class="small" style="margin:4px 2px 0">Se não marcar nada, mostramos todas as atividades da idade.</p></div>
+<button class="btn" id="go">Mostrar atividades 🎁</button>
 <div id="out"></div>
-<p class="small" style="margin-top:24px">Conteúdo educativo. Nunca deixe a criança sozinha durante as atividades. Não substitui acompanhamento pediátrico ou terapêutico.</p>
+<p class="small" style="margin-top:26px;text-align:center">Conteúdo educativo. Nunca deixe a criança sozinha durante as atividades. Não substitui acompanhamento pediátrico ou terapêutico.</p>
 </div>
 <script>
-const AGES=[["4-6m","4 a 6 meses"],["6-12m","6 a 12 meses"],["1-2a","1 a 2 anos"],["2-4a","2 a 4 anos"]];
-const ITEMS=["pote","colher","pano","almofada","caixa","garrafa","bola","livro","água","papel"];
+const AGES=[["4-6m","👶 4 a 6 meses"],["6-12m","🍼 6 a 12 meses"],["1-2a","🚼 1 a 2 anos"],["2-4a","🧒 2 a 4 anos"]];
+const ITEMS=[
+["caixa","📦 Caixas de papelão"],["garrafa","🧴 Garrafas PET"],["tampinha","🔴 Tampinhas"],["panela","🍳 Panelas"],
+["colher","🥄 Colheres"],["almofada","🛋️ Almofadas"],["lencol","🛏️ Lençol / cobertor"],["pregador","🧷 Pregadores"],
+["rolo","🧻 Rolos de papel"],["pote","🥣 Potes plásticos"],["graos","🍚 Arroz / feijão cru"],["algodao","☁️ Algodão"],
+["esponja","🧽 Esponja"],["balde","🪣 Balde / bacia"],["agua","💧 Água"],["fita","🩹 Fita adesiva"],
+["papel","📄 Papel"],["caneta","✏️ Caneta / lápis"],["meia","🧦 Meias"],["chocalho","🪇 Garrafa com grãos"],
+["espelho","🪞 Espelho"],["livro","📚 Livros"],["bola","⚽ Bolas"],["corda","🧶 Corda / barbante"],
+["farinha","🌾 Farinha / massa"],["gelo","🧊 Gelo"],["lanterna","🔦 Lanterna"],["cesto","🧺 Cesto"],
+["balao","🎈 Balões"],["pelucia","🧸 Pelúcias / bonecos"],["tecido","👕 Roupas / tecidos"]
+];
+const LABEL=Object.fromEntries(ITEMS.map(([k,v])=>[k,v.replace(/^\S+\s/,'')]));
+/* [idade, título, itens, tempo, desenvolve, passos, segurança] */
 const A=[
-{age:"4-6m",t:"Espelho de colher",items:["colher"],time:"5 min",skill:"Atenção visual e reconhecimento do rosto",steps:["Segure uma colher de inox limpa na frente do bebê, com a parte côncava virada pra ele.","Mova devagar de um lado pro outro e veja ele acompanhar com os olhos.","Sorria, fale o nome dele e espere a reação dele antes de continuar."],safe:"Colher limpa, sem bordas cortantes. Bebê sempre apoiado e supervisionado."},
-{age:"4-6m",t:"Pano que aparece e some",items:["pano"],time:"5 min",skill:"Permanência do objeto e vínculo",steps:["Cubra seu rosto com um pano leve por 2 segundos.","Tire e diga 'achou!' com um sorriso.","Repita esperando a risada ou o movimento dele."],safe:"Nunca cubra o rosto do bebê. Pano leve e limpo."},
-{age:"4-6m",t:"Chocalho de garrafa",items:["garrafa"],time:"5 min",skill:"Audição, causa e efeito",steps:["Coloque um pouco de arroz cru numa garrafa plástica pequena e feche bem a tampa.","Balance devagar de um lado, depois do outro.","Ofereça pra ele segurar com sua ajuda."],safe:"Tampa bem fechada e conferida. Nunca deixe o bebê morder a tampa solta."},
-{age:"4-6m",t:"Almofada do rolar",items:["almofada"],time:"10 min",skill:"Força de tronco e rolar",steps:["Deite o bebê de barriga pra baixo sobre uma almofada firme, no chão.","Fique na frente dele com um pano colorido e chame pelo nome.","Ajude com a mão no quadril se ele tentar rolar."],safe:"Sempre no chão, nunca em cima da cama ou do sofá. Pare se ele chorar ou cansar."},
-{age:"6-12m",t:"Pote dentro do pote",items:["pote"],time:"10 min",skill:"Coordenação e noção de tamanho",steps:["Separe 3 potes plásticos de tamanhos diferentes.","Mostre colocando o menor dentro do maior.","Deixe ele tentar, errar e tentar de novo."],safe:"Potes plásticos limpos, sem tampas pequenas soltas."},
-{age:"6-12m",t:"Colher que bate",items:["colher","pote"],time:"10 min",skill:"Ritmo, força e causa e efeito",steps:["Vire um pote grande de cabeça pra baixo.","Bata com a colher e faça um ritmo simples.","Entregue a colher e imite o som que ele fizer."],safe:"Use pote plástico, não vidro. Som moderado, longe do ouvido."},
-{age:"6-12m",t:"Caixa do tesouro",items:["caixa","pano","colher"],time:"10 min",skill:"Exploração e linguagem",steps:["Coloque numa caixa baixa: um pano, uma colher de pau e um pote.","Deixe ele tirar um por um.","Nomeie cada item: 'olha, a colher!'."],safe:"Itens grandes, limpos e sem partes que soltam. Nada pequeno que caiba na boca."},
-{age:"6-12m",t:"Garrafa colorida",items:["garrafa","água"],time:"5 min",skill:"Atenção e movimento",steps:["Encha uma garrafa transparente com água e um pingo de corante ou glitter.","Feche bem e role no chão na frente dele.","Incentive ele a engatinhar ou se arrastar atrás."],safe:"Tampa vedada com fita. Confira antes de cada uso."},
-{age:"1-2a",t:"Enche e esvazia",items:["pote","colher"],time:"15 min",skill:"Coordenação fina e concentração",steps:["Dois potes e uma colher grande.","Mostre passando feijões ou bolinhas de papel de um pote pro outro.","Conte em voz alta junto com ele."],safe:"Se usar grãos, supervisão total e boca longe. Prefira bolinhas de papel grandes."},
-{age:"1-2a",t:"Túnel de almofadas",items:["almofada","pano"],time:"15 min",skill:"Motricidade ampla e coragem",steps:["Monte um caminho com almofadas no chão e um pano por cima de duas cadeiras.","Passe você primeiro, chamando ele.","Comemore quando ele atravessar."],safe:"Estrutura firme, chão livre de objetos duros."},
-{age:"1-2a",t:"Bola vai e volta",items:["bola"],time:"10 min",skill:"Turnos, espera e linguagem",steps:["Sentem um de frente pro outro no chão.","Role a bola dizendo 'vai!' e espere ele devolver.","Agradeça cada devolução pelo nome."],safe:"Bola leve e grande, espaço livre."},
-{age:"1-2a",t:"Livro de apontar",items:["livro"],time:"10 min",skill:"Vocabulário e atenção conjunta",steps:["Abra um livro com figuras grandes.","Aponte e nomeie: 'cadê o cachorro?'.","Espere ele apontar antes de virar a página."],safe:"Livro de páginas grossas, sem partes soltas."},
-{age:"2-4a",t:"Cidade de caixas",items:["caixa","papel"],time:"20 min",skill:"Imaginação e planejamento",steps:["Junte caixas de tamanhos diferentes.","Desenhem portas e janelas no papel e colem.","Inventem quem mora em cada casa."],safe:"Tesoura só com o adulto. Cola atóxica."},
-{age:"2-4a",t:"Água que passa",items:["água","pote","garrafa"],time:"15 min",skill:"Medida, paciência e coordenação",steps:["Na pia ou numa bacia, dois potes e uma garrafa.","Ele passa a água de um pro outro tentando não derramar.","Pergunte: 'qual tem mais agora?'."],safe:"Supervisão constante perto de água. Chão seco pra não escorregar."},
-{age:"2-4a",t:"Caça às cores",items:["papel"],time:"15 min",skill:"Atenção e vocabulário de cores",steps:["Mostre um papel de uma cor.","Ele procura pela casa algo da mesma cor e traz.","Troquem os papéis: ele escolhe a cor, você procura."],safe:"Limite os cômodos da busca. Nada de subir em móveis."},
-{age:"2-4a",t:"Pista de almofadas",items:["almofada","bola"],time:"20 min",skill:"Equilíbrio e regras simples",steps:["Espalhe almofadas como 'ilhas' no chão.","Ele atravessa pisando só nas ilhas, levando a bola.","Se cair no 'mar', volta e tenta de novo rindo."],safe:"Almofadas firmes, longe de quinas."}
+["4-6m","Espelho de colher",["colher"],"5 min","Atenção visual e reconhecimento do rosto",["Segure uma colher de inox limpa na frente do bebê, parte côncava virada pra ele.","Mova devagar de um lado pro outro e veja ele acompanhar com os olhos.","Sorria, fale o nome dele e espere a reação antes de continuar."],"Colher limpa, sem bordas cortantes. Bebê sempre apoiado e supervisionado."],
+["4-6m","Pano que aparece e some",["tecido"],"5 min","Permanência do objeto e vínculo",["Cubra seu rosto com um pano leve por 2 segundos.","Tire e diga 'achou!' com um sorriso.","Repita esperando a risada ou o movimento dele."],"Nunca cubra o rosto do bebê. Pano leve e limpo."],
+["4-6m","Chocalho de garrafa",["chocalho"],"5 min","Audição e causa e efeito",["Balance a garrafa com grãos devagar de um lado, depois do outro.","Pare e espere ele olhar ou se mexer.","Ofereça pra ele segurar com a sua ajuda."],"Tampa bem fechada e conferida antes. Nunca deixe morder tampa solta."],
+["4-6m","Almofada do rolar",["almofada"],"10 min","Força de tronco e rolar",["Deite o bebê de barriga pra baixo sobre uma almofada firme, no chão.","Fique na frente dele com um tecido colorido e chame pelo nome.","Ajude com a mão no quadril se ele tentar rolar."],"Sempre no chão, nunca em cama ou sofá. Pare se ele chorar ou cansar."],
+["4-6m","Meia colorida no pezinho",["meia"],"5 min","Consciência do corpo e alcance",["Coloque uma meia colorida ou com listras num pezinho só.","Deixe ele olhar, mexer as pernas e tentar alcançar.","Troque de pé e comemore cada tentativa."],"Meia limpa e folgada, sem elástico apertando."],
+["4-6m","Lanterna que passeia",["lanterna"],"5 min","Acompanhamento visual",["Com o quarto mais escuro, aponte a luz pra parede (nunca pro rosto).","Mova a luz devagar e deixe ele acompanhar com os olhos.","Apague, acenda e nomeie: 'acendeu! apagou!'."],"Nunca aponte a luz direto nos olhos do bebê."],
+["4-6m","Algodão que faz cócegas",["algodao"],"5 min","Tato e vínculo",["Passe um chumaço de algodão de leve na mãozinha e no pezinho.","Nomeie cada parte: 'a mãozinha… o pezinho…'.","Observe onde ele mais reage e repita ali."],"Algodão limpo, toque bem leve. Longe da boca e do nariz."],
+["4-6m","Espelho, quem é esse?",["espelho"],"5 min","Reconhecimento e linguagem",["Segure o bebê no colo em frente a um espelho seguro.","Aponte: 'quem é esse bebê lindo? É o(a)…' e fale o nome.","Sorria pro reflexo e espere ele responder com sons ou movimentos."],"Espelho firme ou de acrílico, sem risco de cair."],
+["6-12m","Pote dentro do pote",["pote"],"10 min","Coordenação e noção de tamanho",["Separe 3 potes plásticos de tamanhos diferentes.","Mostre colocando o menor dentro do maior.","Deixe ele tentar, errar e tentar de novo."],"Potes plásticos limpos, sem tampas pequenas soltas."],
+["6-12m","Bateria de panela",["panela","colher"],"10 min","Ritmo, força e causa e efeito",["Vire uma panela ou pote grande de cabeça pra baixo.","Bata com a colher e faça um ritmo simples.","Entregue a colher e imite o som que ele fizer."],"Som moderado, longe do ouvido. Panela fria e limpa."],
+["6-12m","Caixa do tesouro",["caixa","tecido","colher"],"10 min","Exploração e linguagem",["Coloque numa caixa baixa: um tecido, uma colher de pau e um pote.","Deixe ele tirar um por um.","Nomeie cada item: 'olha, a colher!'."],"Itens grandes e limpos, nada pequeno que caiba na boca."],
+["6-12m","Garrafa colorida que rola",["garrafa","agua"],"5 min","Atenção e movimento",["Encha uma garrafa transparente com água e um pingo de corante ou glitter.","Feche bem, vede a tampa com fita e role no chão na frente dele.","Incentive ele a engatinhar ou se arrastar atrás."],"Tampa vedada e conferida antes de cada uso."],
+["6-12m","Tampinhas no pote",["tampinha","pote"],"10 min","Pinça dos dedos e concentração",["Mostre colocando tampinhas grandes dentro de um pote.","Deixe ele pegar uma por uma e soltar lá dentro.","Vire o pote e recomece, contando em voz alta."],"Só tampinhas grandes, supervisão total: nada na boca."],
+["6-12m","Rolo que vira túnel",["rolo","bola"],"10 min","Causa e efeito e permanência",["Segure um rolo de papel toalha inclinado como um escorregador.","Solte uma bolinha pequena por dentro e veja sair do outro lado.","Repita esperando ele olhar pra saída."],"Bolinha maior que a boca da criança, supervisão constante."],
+["6-12m","Lençol de esconder",["lencol","pelucia"],"10 min","Permanência do objeto",["Esconda uma pelúcia embaixo do lençol, na frente dele.","Pergunte: 'cadê?'.","Deixe ele puxar o lençol e comemore o achado."],"Lençol leve, nunca sobre o rosto da criança sem supervisão."],
+["6-12m","Esponja que aperta",["esponja","balde","agua"],"10 min","Força das mãos e sensações",["Numa bacia com pouca água, mostre apertando a esponja.","Deixe ele apertar e ver a água sair.","Nomeie: 'molhado… apertou… saiu!'."],"Pouca água e supervisão total. Seque o chão pra não escorregar."],
+["1-2a","Enche e esvazia",["pote","colher"],"15 min","Coordenação fina e concentração",["Dois potes e uma colher grande.","Mostre passando bolinhas de papel de um pote pro outro.","Conte em voz alta junto com ele."],"Prefira bolinhas de papel grandes. Grãos só com supervisão total."],
+["1-2a","Túnel de almofadas",["almofada","lencol"],"15 min","Motricidade ampla e coragem",["Monte um caminho com almofadas e um lençol sobre duas cadeiras.","Passe você primeiro, chamando ele.","Comemore quando ele atravessar."],"Estrutura firme, chão livre de objetos duros."],
+["1-2a","Bola vai e volta",["bola"],"10 min","Turnos, espera e linguagem",["Sentem um de frente pro outro no chão.","Role a bola dizendo 'vai!' e espere ele devolver.","Agradeça cada devolução pelo nome."],"Bola leve e grande, espaço livre."],
+["1-2a","Livro de apontar",["livro"],"10 min","Vocabulário e atenção conjunta",["Abra um livro com figuras grandes.","Aponte e nomeie: 'cadê o cachorro?'.","Espere ele apontar antes de virar a página."],"Livro de páginas grossas, sem partes soltas."],
+["1-2a","Pregadores na caixa",["pregador","caixa"],"10 min","Força dos dedos (pinça)",["Mostre prendendo um pregador na borda da caixa.","Ajude ele a apertar e prender o próximo.","Contem juntos quantos já prenderam."],"Pregadores grandes de madeira ou plástico, sem partes que soltam."],
+["1-2a","Cesto de guardar",["cesto","pelucia","bola"],"10 min","Organização e comandos simples",["Espalhe pelúcias e bolas pelo tapete.","Peça: 'guarda a bola no cesto?'.","Comemore cada item guardado e nomeie todos."],"Itens leves e macios, sem peças pequenas."],
+["1-2a","Fita no chão, caminho pra pisar",["fita"],"10 min","Equilíbrio e atenção",["Cole uma linha de fita adesiva no chão.","Ande sobre a linha devagar, de mãos dadas com ele.","Depois façam zigue-zague e pulem a linha juntos."],"Fita que não danifique o piso; retire depois da brincadeira."],
+["1-2a","Balão que não cai",["balao"],"10 min","Coordenação olho-mão e turnos",["Encha um balão e jogue pra cima batendo de leve.","Incentive ele a bater de volta sem deixar cair.","Conte quantas batidas vocês conseguem."],"Balão estourado é risco de engasgo: recolha os pedaços na hora e nunca deixe sozinho."],
+["2-4a","Cidade de caixas",["caixa","papel","caneta"],"20 min","Imaginação e planejamento",["Junte caixas de tamanhos diferentes.","Desenhem portas e janelas e colem nas caixas.","Inventem quem mora em cada casa."],"Tesoura só com o adulto. Cola atóxica."],
+["2-4a","Água que passa",["agua","pote","garrafa"],"15 min","Medida, paciência e coordenação",["Na pia ou numa bacia, dois potes e uma garrafa.","Ele passa a água de um pro outro tentando não derramar.","Pergunte: 'qual tem mais agora?'."],"Supervisão constante perto de água. Chão seco pra não escorregar."],
+["2-4a","Caça às cores",["papel"],"15 min","Atenção e vocabulário de cores",["Mostre um papel de uma cor.","Ele procura pela casa algo da mesma cor e traz.","Troquem os papéis: ele escolhe a cor, você procura."],"Limite os cômodos da busca. Nada de subir em móveis."],
+["2-4a","Pista de almofadas",["almofada","bola"],"20 min","Equilíbrio e regras simples",["Espalhe almofadas como 'ilhas' no chão.","Ele atravessa pisando só nas ilhas, levando a bola.","Se cair no 'mar', volta e tenta de novo rindo."],"Almofadas firmes, longe de quinas."],
+["2-4a","Massa de farinha caseira",["farinha","agua","pote"],"20 min","Tato, força e imaginação",["Misture farinha e água aos poucos num pote até virar massa macia.","Amassem, enrolem cobrinhas e façam bolinhas.","Nomeiem as formas que aparecerem."],"Não é pra comer: supervisão e mãos lavadas antes e depois."],
+["2-4a","Gelo que derrete",["gelo","pote","colher"],"15 min","Ciência inicial e paciência",["Coloque cubos de gelo num pote.","Ele observa, toca com a colher e sente o frio.","Pergunte: 'o que tá acontecendo com o gelo?'."],"Cubos grandes, supervisão: gelo não é pra engolir inteiro."],
+["2-4a","Corda no chão, rio pra pular",["corda"],"15 min","Motricidade ampla e noção de distância",["Estique a corda no chão como um 'rio'.","Ele pula de um lado pro outro.","Aumente a 'largura do rio' aos poucos."],"Corda sempre no chão, nunca no pescoço ou amarrada no corpo."],
+["2-4a","Sombras com lanterna",["lanterna","lencol"],"15 min","Imaginação e linguagem",["Apague a luz e aponte a lanterna pra parede ou pro lençol esticado.","Faça sombras com as mãos: cachorro, coelho, borboleta.","Ele inventa a próxima sombra e você adivinha."],"Nunca aponte a luz direto nos olhos. Ambiente seguro no escuro."]
 ];
 let age="4-6m",sel=new Set();
-const agesEl=document.getElementById('ages'),itemsEl=document.getElementById('items');
-AGES.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(v===age?' sel':'');b.textContent=l;b.onclick=()=>{age=v;agesEl.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel');};agesEl.appendChild(b);});
-ITEMS.forEach(it=>{const b=document.createElement('button');b.className='chip';b.textContent=it;b.onclick=()=>{sel.has(it)?sel.delete(it):sel.add(it);b.classList.toggle('sel');};itemsEl.appendChild(b);});
+const agesEl=document.getElementById('ages'),itemsEl=document.getElementById('items'),selcount=document.getElementById('selcount');
+AGES.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip age'+(v===age?' sel':'');b.textContent=l;b.onclick=()=>{age=v;agesEl.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel');};agesEl.appendChild(b);});
+function updCount(){
+ itemsEl.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',sel.has(c.dataset.v)));
+ selcount.textContent=sel.size?('✅ '+sel.size+(sel.size===1?' item marcado':' itens marcados')+' — quanto mais marcar, mais combinações aparecem!'):'';
+}
+ITEMS.forEach(([k,l])=>{const b=document.createElement('button');b.className='chip';b.dataset.v=k;b.textContent=l;b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);updCount();};itemsEl.appendChild(b);});
+document.getElementById('allItems').onclick=()=>{sel=new Set(ITEMS.map(x=>x[0]));updCount();};
+document.getElementById('clearItems').onclick=()=>{sel.clear();updCount();};
+function card(a,missing){
+ return '<div class="card act'+(missing.length?' partial':'')+'">'
+ +(missing.length?'<span class="tag miss">Falta só: '+missing.map(m=>LABEL[m]).join(', ')+'</span>':'<span class="tag now">✅ Dá pra fazer agora</span>')
+ +'<h3>'+a[1]+'</h3><div class="meta">⏱ '+a[3]+' • Desenvolve: '+a[4]+'</div>'
+ +'<p class="need">Você precisa: '+a[2].map(m=>LABEL[m]).join(' + ')+'</p>'
+ +'<ol>'+a[5].map(s=>'<li>'+s+'</li>').join('')+'</ol>'
+ +'<div class="safe"><strong>🛡️ Segurança:</strong> '+a[6]+'</div></div>';
+}
 document.getElementById('go').onclick=()=>{
- let list=A.filter(a=>a.age===age&&(sel.size===0||a.items.some(i=>sel.has(i))));
  const out=document.getElementById('out');
- if(!list.length){out.innerHTML='<div class="card">Nenhuma atividade com esses itens nessa idade. Marca outros itens ou limpa a seleção.</div>';return;}
- out.innerHTML=list.map(a=>'<div class="card act"><h3>'+a.t+'</h3><div class="meta">⏱ '+a.time+' • Desenvolve: '+a.skill+'</div><p><strong>Você precisa:</strong> '+a.items.join(', ')+'</p><ol>'+a.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div class="safe"><strong>Segurança:</strong> '+a.safe+'</div></div>').join('');
+ const daIdade=A.filter(a=>a[0]===age);
+ if(sel.size===0){
+   out.innerHTML='<div class="secttl">Todas as atividades da idade 🎈</div>'+daIdade.map(a=>card(a,[])).join('');
+ }else{
+   const prontas=[],quase=[];
+   daIdade.forEach(a=>{const miss=a[2].filter(x=>!sel.has(x));if(miss.length===0)prontas.push(a);else if(miss.length===1)quase.push([a,miss]);});
+   let html='';
+   if(prontas.length)html+='<div class="secttl">Dá pra fazer agora com o que você marcou 🎉</div>'+prontas.map(a=>card(a,[])).join('');
+   if(quase.length)html+='<div class="secttl">Quase lá — falta só um item 👀</div>'+quase.map(([a,m])=>card(a,m)).join('');
+   if(!html)html='<div class="card">Nenhuma atividade com esses itens nessa idade ainda. Marca mais itens — quanto mais combinações, mais opções aparecem. 💛</div>';
+   out.innerHTML=html;
+ }
  out.scrollIntoView({behavior:'smooth'});
 };
 </script></body></html>
