@@ -61,7 +61,10 @@ h2{font-family:'Fredoka',sans-serif;font-size:26px;font-weight:600;margin:30px 0
 /* oferta */
 .profile{background:#e8f5e9;border:3px dashed #81c784;border-radius:20px;padding:14px 16px;font-weight:800;color:#33691e}
 ul{padding-left:20px}li{margin:6px 0}
-.price{font-family:'Fredoka',sans-serif;font-size:46px;font-weight:700;color:#e65100;margin:8px 0 0;line-height:1}
+.offerbox{background:linear-gradient(135deg,#fff8e1,#ffe0b2);border:3px solid #ffb74d;border-radius:24px;padding:18px 14px;text-align:center;margin:16px 0;box-shadow:0 10px 24px rgba(230,81,0,.16)}
+.offerbox .tag{display:inline-block;background:#e65100;color:#fff;font-weight:900;font-size:13px;padding:5px 14px;border-radius:999px;letter-spacing:.4px}
+.price{font-family:'Fredoka',sans-serif;font-size:64px;font-weight:700;color:#e65100;margin:8px 0 2px;line-height:1}
+.price small{font-size:24px}
 .bump{display:block;border:3px dashed #ffcc80;border-radius:20px;padding:14px;margin:12px 0;background:#fffaf0;cursor:pointer}
 .bump input{width:22px;height:22px;accent-color:#43a047;vertical-align:-5px;margin-right:8px}
 .bump .plus{color:#2e7d32;font-weight:900}
@@ -114,8 +117,9 @@ footer{font-size:12px;color:#a1887f;margin-top:34px;text-align:center}
 <li>📖 E-book só da faixa de idade dele, pra guardar</li>
 <li>🏠 Só itens de casa • passo a passo simples • segurança em cada atividade</li>
 </ul>
-<p class="price">R$ 27</p>
-<p class="small" id="ageNote">Sistema + e-book da idade dele. Pagamento único.</p>
+<div class="offerbox"><span class="tag">💛 SISTEMA + E-BOOK JUNTOS</span>
+<p class="price"><small>R$</small> 27</p>
+<p class="small" id="ageNote" style="font-size:14.5px;font-weight:800;color:#6d4c41;margin:4px 0 0">Sistema + e-book da idade dele. Pagamento único, sem mensalidade.</p></div>
 
 <label class="bump" id="bumpPlano"><input type="checkbox" class="bumpck" value="14.90"><span><strong>🗓️ Plano de 30 dias pronto</strong> — uma atividade por dia, na ordem certa pra idade do seu filho, sem você precisar pensar. <span class="plus">+R$ 14,90</span></span></label>
 
