@@ -87,6 +87,7 @@ footer{font-size:12px;color:#a1887f;margin-top:34px;text-align:center}
 <div class="card" id="quiz">
 <div class="progress"><div class="bar" id="bar"></div></div>
 <div id="step"></div>
+<button class="btn ghost hidden" id="back" style="margin-top:16px">← Voltar e revisar</button>
 <button class="btn" id="next" disabled>Continuar ➜</button>
 <p class="small" style="text-align:center;margin:12px 0 0">4 perguntas • só tocar • menos de 1 minuto</p>
 </div>
@@ -157,8 +158,10 @@ function painOptions(){
  if(a==='1 a 2 anos')return [["📱","Ele(a) fica muito na tela"],["🤔","Não sei o que fazer pra estimular"],["🥱","Ele(a) fica entediado(a) rápido"],["⏰","Quero aproveitar melhor nosso tempo"]];
  return [["📱","Ele(a) fica muito na tela"],["🥱","Ele(a) fica entediado(a) rápido"],["🎒","Quero preparar ele(a) pra escola"],["⏰","Quero aproveitar melhor nosso tempo"]];
 }
-const step=document.getElementById('step'),next=document.getElementById('next'),bar=document.getElementById('bar');
+const step=document.getElementById('step'),next=document.getElementById('next'),bar=document.getElementById('bar'),back=document.getElementById('back');
+back.onclick=()=>{if(i>0){i--;render();window.scrollTo({top:0,behavior:'smooth'});}};
 function render(){
+ back.classList.toggle('hidden',i===0);
  bar.style.width=(i/Q.length*100)+'%';
  const cur=Q[i];
  let html='<div class="q">'+(i+1)+'. '+cur.q+'</div><p class="qhint">'+cur.hint+'</p>';
